@@ -34,4 +34,13 @@ dependencies {
     implementation "androidx.camera:camera-lifecycle:$camerax"
 
     implementation 'com.google.mediapipe:tasks-vision:0.10.14'
+} configurations.configureEach {
+    resolutionStrategy.eachDependency { details ->
+        if (details.requested.group == 'org.jetbrains.kotlin') {
+            if (details.requested.name == 'kotlin-stdlib-jdk7' || details.requested.name == 'kotlin-stdlib-jdk8') {
+                details.useTarget "org.jetbrains.kotlin:kotlin-stdlib:1.8.22"
+            }
+        }
+    }
 }
+
